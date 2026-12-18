@@ -226,7 +226,19 @@ server.listen(0, "127.0.0.1", async () => {
   })(), (() => { const p = (w.RF_CODES || []).filter(c => c.id === "plenum29-2002")[0]; return p ? p.short.slice(0, 70) : "нет"; })());
   ok("снимок актуальности Пленумов", (() => {
     const pm = (w.RF_FRESH || {}).plenums;
-    return !!pm && pm.count === N_PLENUMS && pm.oldest === "18.11.1999" && /sudact\.ru/.test(pm.catalogue || "");
+    if (!pm || pm.count !== N_PLENUMS || !/sudact\.ru/.test(pm.catalogue || "")) return false;
+    /* Самую раннюю дату не зашиваем: каталог sudact пополняется и старыми
+       постановлениями (15.12.2026 в нём появился Пленум № 1 от 17.01.1997),
+       и константа «18.11.1999» остановила ночную сборку на три ночи.
+       Сверяем снимок с реестром: oldest = минимальная дата принятия. */
+    const ord = (s) => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s || ""); return m ? m[3] + m[2] + m[1] : ""; };
+    let oldest = "";
+    (w.RF_CODES || []).forEach(c => {
+      if (c.kind !== "plenum") return;
+      const o = ord(c.adopted);
+      if (o && (!oldest || o < ord(oldest))) oldest = c.adopted;
+    });
+    return !!oldest && pm.oldest === oldest;
   })(), JSON.stringify((w.RF_FRESH || {}).plenums || null));
   ok("обзоры судебной практики в реестре", (() => {
     const by = {}; (w.RF_CODES || []).forEach(c => by[c.id] = c);

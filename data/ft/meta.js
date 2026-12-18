@@ -1,2 +1,2 @@
 /* Правовой консультант :: параметры полнотекстового индекса. tools/build-data.js */
-window.RF_FT_META={"shards":32,"docs":31175,"stems":21571,"postings":2473112,"tokens":7270803,"avgdl":233.23,"dict":12569,"built_at":"2026-12-14T09:25:43.893Z"};
+window.RF_FT_META={"shards":32,"docs":31252,"stems":21582,"postings":2477003,"tokens":7278844,"avgdl":232.91,"dict":12573,"built_at":"2026-12-18T21:08:19.850Z"};

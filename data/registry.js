@@ -2918,14 +2918,14 @@ window.RF_CODES=[
   "branch": "Конституционное право",
   "color": "#b0413e",
   "docstate": "Действует с изменениями",
-  "redaction": "2026-11-30",
+  "redaction": "2026-12-24",
   "adopted": "31.05.1996",
   "number": "61-ФЗ",
   "docpassing": "",
   "source_url": "http://actual.pravo.gov.ru/content/content.html#hash=9ec18d2dd623354176d45829ebf8cfa3a53b84ca82b502d82096a3d343fd44da&ttl=1",
   "dataset": "Об обороне",
   "replace_note": "",
-  "count": 40
+  "count": 42
  },
  {
   "id": "fz225opas",

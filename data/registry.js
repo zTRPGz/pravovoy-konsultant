@@ -1797,7 +1797,7 @@ window.RF_CODES=[
   "branch": "Транспортное право",
   "color": "#8f7a3a",
   "docstate": "Действует с изменениями",
-  "redaction": "2026-09-01",
+  "redaction": "2026-12-25",
   "adopted": "08.11.2007",
   "number": "257-ФЗ",
   "docpassing": "",
